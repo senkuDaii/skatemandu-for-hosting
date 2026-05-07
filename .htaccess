@@ -1,0 +1,33 @@
+# Skatemandu - .htaccess configuration
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Redirect root to frontend
+RewriteRule ^$ frontend/index.php [L]
+
+# Block access to sensitive files and directories
+<Files ~ "^\.">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<FilesMatch "^(config|db)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_dir.c>
+    DirectoryIndex index.php index.html
+</IfModule>
+
+# PHP settings (if allowed by host)
+<IfModule mod_php7.c>
+    php_flag display_errors Off
+    php_value max_execution_time 300
+</IfModule>
+
+<IfModule mod_php8.c>
+    php_flag display_errors Off
+    php_value max_execution_time 300
+</IfModule>
